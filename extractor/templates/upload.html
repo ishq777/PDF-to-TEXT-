@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PDF to Text Extractor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #4e73df, #1cc88a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            width: 420px;
+            text-align: center;
+            transition: 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .file-input {
+            border: 2px dashed #ddd;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .file-input:hover {
+            border-color: #4e73df;
+            background: #f8f9fc;
+        }
+
+        input[type="file"] {
+            border: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #4e73df;
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #2e59d9;
+        }
+
+        .history-link {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #4e73df;
+            font-weight: 500;
+        }
+
+        .history-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📄 PDF to Text Extractor</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="file-input">
+            <input type="file" name="file" accept=".pdf" required>
+        </div>
+
+        <button type="submit">Upload & Extract</button>
+    </form>
+
+    <a class="history-link" href="/history/">View Extraction History</a>
+</div>
+
+</body>
+</html>

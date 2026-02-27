@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Extraction History</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #4e73df, #1cc88a);
+            padding: 50px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .header h2 {
+            margin: 0;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #4e73df;
+        }
+
+        .btn-primary:hover {
+            background: #f8f9fc;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 14px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .preview {
+            background: #f8f9fc;
+            padding: 15px;
+            border-radius: 10px;
+            max-height: 200px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            border: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        .empty {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 14px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h2>📚 Extraction History</h2>
+        <a href="/" class="btn btn-primary">+ Upload New PDF</a>
+    </div>
+
+    {% if pdfs %}
+        {% for pdf in pdfs %}
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <strong>Uploaded:</strong> {{ pdf.uploaded_at|date:"M d, Y H:i" }}
+                    </div>
+                    <div>
+                        Words: {{ pdf.extracted_text|wordcount }}
+                    </div>
+                </div>
+
+                <div class="preview">
+                    {{ pdf.extracted_text|truncatechars:600 }}
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty">
+            No PDFs extracted yet.<br><br>
+            Start by uploading your first document.
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

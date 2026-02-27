@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Extraction Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #4e73df, #1cc88a);
+            padding: 50px 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .stats {
+            margin-bottom: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .text-box {
+            background: #f8f9fc;
+            padding: 20px;
+            border-radius: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            border: 1px solid #ddd;
+        }
+
+        .buttons {
+            margin-top: 25px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #4e73df;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2e59d9;
+        }
+
+        .btn-secondary {
+            background: #858796;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #6c757d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📄 Extracted Text</h2>
+
+    <div class="stats">
+        Word Count: {{ text|wordcount }}
+    </div>
+
+    <div class="text-box">
+        {{ text }}
+    </div>
+
+    <div class="buttons">
+        <a href="/" class="btn btn-primary">Upload Another</a>
+        <a href="/history/" class="btn btn-secondary">View History</a>
+    </div>
+</div>
+
+</body>
+</html>
